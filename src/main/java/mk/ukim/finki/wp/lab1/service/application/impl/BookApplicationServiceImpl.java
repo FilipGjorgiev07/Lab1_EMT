@@ -1,6 +1,9 @@
 package mk.ukim.finki.wp.lab1.service.application.impl;
 
 import java.util.List;
+
+import mk.ukim.finki.wp.lab1.model.domain.enums.BookState;
+import mk.ukim.finki.wp.lab1.model.domain.enums.Category;
 import mk.ukim.finki.wp.lab1.model.dto.CreateBookDto;
 import mk.ukim.finki.wp.lab1.model.dto.DisplayBookDto;
 import mk.ukim.finki.wp.lab1.model.domain.Author;
@@ -48,5 +51,13 @@ public class BookApplicationServiceImpl implements BookApplicationService {
     @Override
     public DisplayBookDto markAsRented(Long id) {
         return DisplayBookDto.from(bookService.markAsRented(id));
+    }
+
+    @Override
+    public List<DisplayBookDto> filter(Category category, BookState state) {
+        return bookService.filter(category, state)
+                .stream()
+                .map(DisplayBookDto::from)
+                .toList();
     }
 }

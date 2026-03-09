@@ -2,6 +2,9 @@ package mk.ukim.finki.wp.lab1.web;
 
 import jakarta.validation.Valid;
 import java.util.List;
+
+import mk.ukim.finki.wp.lab1.model.domain.enums.BookState;
+import mk.ukim.finki.wp.lab1.model.domain.enums.Category;
 import mk.ukim.finki.wp.lab1.model.dto.CreateBookDto;
 import mk.ukim.finki.wp.lab1.model.dto.DisplayBookDto;
 import mk.ukim.finki.wp.lab1.service.application.BookApplicationService;
@@ -43,5 +46,13 @@ public class BookController {
     @PostMapping("/{id}/rent")
     public DisplayBookDto markAsRented(@PathVariable Long id) {
         return bookApplicationService.markAsRented(id);
+    }
+
+    @GetMapping("/filter")
+    public List<DisplayBookDto> filter(
+            @RequestParam(required = false) Category category,
+            @RequestParam(required = false) BookState state
+    ) {
+        return bookApplicationService.filter(category, state);
     }
 }

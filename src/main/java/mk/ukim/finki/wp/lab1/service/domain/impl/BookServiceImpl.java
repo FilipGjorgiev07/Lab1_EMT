@@ -2,6 +2,8 @@ package mk.ukim.finki.wp.lab1.service.domain.impl;
 
 import java.util.List;
 import mk.ukim.finki.wp.lab1.model.domain.Book;
+import mk.ukim.finki.wp.lab1.model.domain.enums.BookState;
+import mk.ukim.finki.wp.lab1.model.domain.enums.Category;
 import mk.ukim.finki.wp.lab1.repository.BookRepository;
 import mk.ukim.finki.wp.lab1.service.domain.BookService;
 import org.springframework.stereotype.Service;
@@ -52,5 +54,14 @@ public class BookServiceImpl implements BookService {
         }
 
         return bookRepository.save(book);
+    }
+
+    @Override
+    public List<Book> filter(Category category, BookState state) {
+        return bookRepository.findAll()
+                .stream()
+                .filter(book -> category == null || book.getCategory().equals(category))
+                .filter(book -> state == null || book.getState().equals(state))
+                .toList();
     }
 }
